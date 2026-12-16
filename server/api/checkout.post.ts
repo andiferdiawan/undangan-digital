@@ -56,6 +56,8 @@ export default defineEventHandler(async (event) => {
     p_created_by: resellerUser,
   })
 
+  await saveMetaAttribution(event, order.id)
+
   // Link reseller yang terakhir diklik pembeli (cookie dari /r/KODE/slug) → analitik per link
   const refLink = getCookie(event, 'ref_link')
   if (!resellerUser && refCode && refLink && /^[0-9a-f-]{36}$/i.test(refLink)) {

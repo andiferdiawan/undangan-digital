@@ -65,10 +65,12 @@ export default defineNuxtConfig({
     email: { resendApiKey: '', from: 'Undangan Virtual <noreply@undanganvirtual.com>', adminTo: '' },
     // Secret untuk RPC server_* di database (NUXT_SERVER_RPC_SECRET)
     serverRpcSecret: '',
+    metaConversions: { accessToken: '', apiVersion: '', testEventCode: '' },
     public: {
       // Nomor WhatsApp admin untuk pemesanan, format 628xxxx (env NUXT_PUBLIC_ADMIN_WHATSAPP)
       adminWhatsapp: '6281234567890',
       siteName: 'Undangan Virtual',
+      metaPixelId: '',
       // Domain kanonik untuk SEO & magic link (env NUXT_PUBLIC_SITE_URL)
       siteUrl: 'https://undanganvirtual.com',
     },
