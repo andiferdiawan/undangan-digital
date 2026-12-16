@@ -46,6 +46,16 @@ export default defineEventHandler(async (event) => {
     p_total_amount: detail.amount,
     p_paid_at: detail.paid_at ? new Date(detail.paid_at * 1000).toISOString() : null,
   })
-  if (order?.status === 'paid') await notifyPaidOrder(event, order.id)
+  if (order?.status === 'paid') {
+    await notifyPaidOrder(event, order.id)
+    try {
+      await sendMetaPurchase(event, order.id)
+    }
+    catch {
+      console.warn('[meta] Purchase delivery failed; retrying via payment callback')
+      setResponseStatus(event, 503)
+      return { success: false, message: 'Tracking delivery pending' }
+    }
+  }
   return { success: true }
 })
