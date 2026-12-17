@@ -11,6 +11,10 @@ const group = computed(() => data.value?.groups.find(g => g.slug === groupSlug.v
 const ordering = ref(false)
 const relatedOrder = ref<CatalogTheme | null>(null)
 
+// Bantuan isi & edit undangan lewat WhatsApp: ke reseller bila pengunjung datang dari link reseller, selain itu admin
+const { reseller, whatsapp } = await useReferral()
+const helpWho = computed(() => reseller.value?.business_name || 'Admin')
+
 // Tema lain dalam kategori yang sama (lalu jenis acara yang sama) — tautan internal untuk tamu & mesin pencari
 const supabase = useSupabaseClient()
 const { data: related } = await useAsyncData(`related-${route.params.slug}`, () => {
@@ -25,6 +29,8 @@ const frameKey = ref(0)
 
 const desc = computed(() => `Tema undangan ${(group.value?.name ?? 'pernikahan').toLowerCase()} digital ${theme.value?.name}${category.value ? ` (${category.value.name})` : ''}. ${theme.value?.description ?? ''} Lihat preview langsung, isi sendiri dari ponsel, dan bagikan link personal ke setiap tamu.`.replace(/\s+/g, ' ').trim())
 const origin = useSiteOrigin()
+const helpWa = computed(() => waLink(whatsapp.value,
+  `Assalamu'alaikum, saya ingin dibantu isi & edit undangan dengan tema ${theme.value?.name} (${theme.value?.code}). ${origin}/tema/${theme.value?.slug}`))
 useSeoMeta({
   title: () => `Tema ${theme.value?.name}${category.value ? ` — Undangan ${category.value.name}` : ''}`,
   description: desc,
@@ -116,6 +122,17 @@ useJsonLd('theme', () => !theme.value ? null : ({
         <button class="btn-accent w-full md:w-auto" @click="ordering = true">Pesan Tema Ini</button>
         <NuxtLink :to="`/pratinjau/${theme.slug}`" class="btn-ghost w-full md:w-auto">Lihat seperti tamu (layar penuh)</NuxtLink>
         <LikeButton :theme-id="theme.id" :theme-name="theme.name" variant="inline" />
+      </div>
+
+      <div class="mt-6 flex max-w-md items-start gap-3 rounded-2xl bg-[#25D366]/10 p-4 ring-1 ring-[#25D366]/30">
+        <WhatsAppIcon class="mt-0.5 h-6 w-6 shrink-0 text-[#128c4a]" />
+        <div class="min-w-0">
+          <p class="font-semibold text-brand-900">Ingin dibantu isi & edit undangan?</p>
+          <p class="mt-0.5 text-sm text-brand-600">Chat {{ helpWho }} lewat WhatsApp. Kami bantu isi data, foto, dan jadwal acara sampai undangan siap dibagikan.</p>
+          <a :href="helpWa" target="_blank" rel="noopener" class="btn btn-sm mt-3 bg-[#25D366] text-white hover:bg-[#1ebe5b]">
+            <WhatsAppIcon class="h-4 w-4" /> Chat {{ helpWho }} via WhatsApp
+          </a>
+        </div>
       </div>
     </div>
 

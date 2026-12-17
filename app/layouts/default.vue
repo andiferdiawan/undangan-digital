@@ -78,5 +78,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
       <PaymentLogos />
       <p class="mt-6">© {{ new Date().getFullYear() }} {{ config.public.siteName }} · Undangan digital syar'i & modern untuk semua acara</p>
     </footer>
+
+    <WhatsAppFloat />
   </div>
 </template>

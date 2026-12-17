@@ -68,7 +68,7 @@ export default defineNuxtConfig({
     metaConversions: { accessToken: '', apiVersion: '', testEventCode: '' },
     public: {
       // Nomor WhatsApp admin untuk pemesanan, format 628xxxx (env NUXT_PUBLIC_ADMIN_WHATSAPP)
-      adminWhatsapp: '6281234567890',
+      adminWhatsapp: '6281953927523',
       siteName: 'Undangan Virtual',
       metaPixelId: '',
       // Domain kanonik untuk SEO & magic link (env NUXT_PUBLIC_SITE_URL)
